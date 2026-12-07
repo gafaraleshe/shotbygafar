@@ -4,7 +4,8 @@ import {
   sendClientConfirmation,
   type FieldSpec,
 } from "@/lib/enquiries";
-import { createHermiteBooking } from "@/lib/hermite";
+import { dbConfigured, unavailability } from "@/lib/db";
+import { submitBooking } from "@/lib/workflow";
 import {
   DEPOSIT_RATE,
   addOns,
@@ -61,6 +62,48 @@ export async function POST(request: Request) {
     ? addOns.filter(a => raw.includes(a.id))
     : [];
   const total = estimate(pkg.id, chosen.map(a => a.id));
+
+  // With a database, the booking is saved and the workflow takes over.
+  if (dbConfigured()) {
+    const taken = await unavailability();
+    if (
+      taken.days.includes(values.date) ||
+      taken.slots.some(s => s.date === values.date && s.time === values.time)
+    ) {
+      return Response.json(
+        { ok: false, errors: { time: "Sorry — that slot was just taken. Please pick another." } },
+        { status: 409 }
+      );
+    }
+    try {
+      const { booking } = await submitBooking({
+        name: values.name,
+        email: values.email,
+        phone: values.phone,
+        instagram: values.instagram,
+        contactPref: values.contactPref,
+        message: values.message,
+        packageId: pkg.id,
+        packageName: pkg.name,
+        addOns: chosen.map(a => ({ id: a.id, name: a.name, price: a.price })),
+        date: values.date,
+        time: values.time,
+        location: values.location,
+        totalPounds: total ?? null,
+      });
+      return Response.json({
+        ok: true,
+        delivered: true,
+        reference: booking.ref,
+        estimate: total ?? null,
+        booked: true,
+      });
+    } catch (err) {
+      console.error("booking save failed", err);
+      // Fall through to email so the request is never lost.
+    }
+  }
+
   const ref = reference();
   const when = `${values.date} at ${values.time}`;
 
@@ -83,31 +126,11 @@ export async function POST(request: Request) {
     values.message || "—",
   ].join("\n");
 
-  const [{ delivered }, hermite] = await Promise.all([
-    sendEnquiry({
-      subject: `Booking ${ref} — ${pkg.name}, ${when} (${values.name})`,
-      text,
-      replyTo: values.email,
-    }),
-    createHermiteBooking({
-      name: values.name,
-      email: values.email,
-      phone: values.phone,
-      shootType: categoryOf(pkg).title,
-      package: pkg.name,
-      date: values.date,
-      location: values.location,
-      message: [
-        `Ref ${ref}. Start ${values.time}.`,
-        chosen.length ? `Add-ons: ${chosen.map(a => a.name).join(", ")}.` : "",
-        values.instagram ? `Instagram: ${values.instagram}.` : "",
-        values.message,
-      ]
-        .filter(Boolean)
-        .join(" "),
-      amount: total,
-    }),
-  ]);
+  const { delivered } = await sendEnquiry({
+    subject: `Booking ${ref} — ${pkg.name}, ${when} (${values.name})`,
+    text,
+    replyTo: values.email,
+  });
 
   // Only once the request has reached you does the client get a receipt.
   if (delivered) {
@@ -137,6 +160,6 @@ export async function POST(request: Request) {
     delivered,
     reference: ref,
     estimate: total ?? null,
-    booked: hermite.ok,
+    booked: false,
   });
 }

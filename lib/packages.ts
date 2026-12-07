@@ -1,6 +1,6 @@
 /*
  * Every bookable package, in one place. The pricing page, the booking
- * flow, the home page and the Hermite Flow invoice amount all read from
+ * flow, the home page and the studio invoices all read from
  * here, so a price changed here changes everywhere.
  *
  *   id        used in links: /booking?package=<id>
