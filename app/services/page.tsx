@@ -176,16 +176,17 @@ export default function Services() {
           action={<SectionLink href="/faq">FAQ</SectionLink>}
         >
           <p className="text-[14px] leading-relaxed text-ink-dim sm:text-[14.5px]">
-            Packages start at £150 for a portrait session, with add-ons like a
-            second shooter, rush delivery and prints.{" "}
+            Instagram reels start at £180 (1 hour, 3 reels) and portrait
+            sessions at £150, with add-ons like extra reels, a second shooter
+            and rush delivery.{" "}
             <a href="/pricing" className="link">
               See full pricing
             </a>
             , or{" "}
             <a href="/booking" className="link">
-              send an enquiry
+              book a date online
             </a>{" "}
-            and I&apos;ll come back with a quote within a day.
+            — I confirm within a day.
           </p>
         </Section>
       </div>

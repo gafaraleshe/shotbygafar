@@ -57,9 +57,9 @@ export const disciplines: [string, [string, LucideIcon][]][] = [
   [
     "Videography",
     [
+      ["Instagram reels", Smartphone],
       ["Brand films", Megaphone],
       ["Event coverage", Video],
-      ["Social content", Smartphone],
     ],
   ],
   [

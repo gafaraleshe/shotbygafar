@@ -79,7 +79,33 @@ export function Sheet({
       </main>
 
       <SiteFooter width={SHEET_WIDTH} />
+      {active !== "/booking" && <MobileBookBar />}
     </div>
+  );
+}
+
+/** Sticky phone-only bar so "Book" is always one tap away. */
+function MobileBookBar() {
+  return (
+    <>
+      <div aria-hidden className="h-16 sm:hidden" />
+      <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-white/10 bg-black/85 px-4 pb-[calc(env(safe-area-inset-bottom)+10px)] pt-2.5 backdrop-blur sm:hidden">
+        <a
+          href="/booking"
+          className="flex flex-1 items-center justify-center rounded-lg bg-white px-4 py-2.5 text-[14px] font-medium text-black"
+        >
+          Book a shoot
+        </a>
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center justify-center rounded-lg border border-white/25 px-4 py-2.5 text-[14px] font-medium text-white"
+        >
+          WhatsApp
+        </a>
+      </div>
+    </>
   );
 }
 

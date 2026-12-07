@@ -21,26 +21,24 @@
  * Legacy INVOICEFLOW_API_URL / INVOICEFLOW_API_KEY are accepted as fallbacks.
  */
 
+import { packages } from "./packages";
+
 const HERMITE_FLOW_API_URL =
   process.env.HERMITE_FLOW_API_URL || process.env.INVOICEFLOW_API_URL || "";
 const HERMITE_FLOW_API_KEY =
   process.env.HERMITE_FLOW_API_KEY || process.env.INVOICEFLOW_API_KEY || "";
 const AUTO_SEND = process.env.HERMITE_FLOW_AUTO_SEND === "true";
 
-/** Starting prices (£, ex-VAT) per package — mirrors /pricing. */
-export const PACKAGE_PRICES: Record<string, number> = {
-  "Portrait Session": 150,
-  "Event Coverage": 450,
-  "Wedding Film & Photo": 1200,
-  "Brand Content": 350,
-};
+/** Starting prices (£, ex-VAT) per package name — from lib/packages.ts. */
+export const PACKAGE_PRICES: Record<string, number> = Object.fromEntries(
+  packages.filter(p => p.price != null).map(p => [p.name, p.price as number])
+);
 
 /** Fall back to a sensible base price by shoot type when no package is chosen. */
 const SHOOT_TYPE_PRICES: Record<string, number> = {
-  Portraits: 150,
-  Wedding: 1200,
-  Event: 450,
-  "Brand Content": 350,
+  "Reels & social": 180,
+  "Photo & brand": 150,
+  "Events & weddings": 450,
 };
 
 export function hermiteConfigured(): boolean {
@@ -61,6 +59,8 @@ export type BookingEnquiry = {
   date?: string;
   location?: string;
   message?: string;
+  /** Package plus add-ons, when known. */
+  amount?: number;
 };
 
 export type HermiteBookingResult = {
@@ -72,6 +72,7 @@ export type HermiteBookingResult = {
 
 /** Resolve the quoted amount for an enquiry, if we can. */
 export function quoteFor(enquiry: BookingEnquiry): number | undefined {
+  if (enquiry.amount != null) return enquiry.amount;
   if (enquiry.package && PACKAGE_PRICES[enquiry.package] != null) {
     return PACKAGE_PRICES[enquiry.package];
   }

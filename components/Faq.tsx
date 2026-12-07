@@ -16,13 +16,13 @@ export const faqGroups: { title: string; items: QA[] }[] = [
         q: "How do I book a shoot?",
         a: (
           <>
-            Send an enquiry through the{" "}
+            Pick a package, date and time on the{" "}
             <a href="/booking" className="link">
-              booking form
-            </a>
-            , message me on WhatsApp, or email {EMAIL} with the date,
-            location and what you have in mind. I&apos;ll confirm availability
-            within a day.
+              booking page
+            </a>{" "}
+            — it takes a minute. Or message me on WhatsApp, or email {EMAIL}.
+            I&apos;ll confirm within a day, then a 30% deposit secures the
+            date.
           </>
         ),
       },
@@ -94,8 +94,8 @@ export const faqGroups: { title: string; items: QA[] }[] = [
         q: "How much does a shoot cost?",
         a: (
           <>
-            Portrait sessions start at £150, brand content at £350, event
-            coverage at £450 and weddings at £1,200. Every shoot is quoted to
+            Instagram reels start at £180, portrait sessions at £150, brand
+            content at £350, event coverage at £450 and weddings at £1,200. Every shoot is quoted to
             fit — see{" "}
             <a href="/pricing" className="link">
               full pricing
@@ -109,15 +109,15 @@ export const faqGroups: { title: string; items: QA[] }[] = [
         a: "Yes — an extra hour of coverage is £90 and every additional 10 edited images is £40.",
       },
       {
-        q: "Do you sell presets or LUTs?",
+        q: "How do the reels packages work?",
         a: (
           <>
-            Yes — the colour grades I use are in the{" "}
-            <a
-              href="/shop"
-              className="link"
-            >
-              LUT &amp; preset shop
+            I come to you, film for 1–2 hours and cut it into ready-to-post
+            vertical reels — edited, captioned and graded, back within 5 days.
+            The Content Day (£320) gets you 6 reels plus b-roll; there&apos;s a
+            monthly plan too. See{" "}
+            <a href="/pricing#reels" className="link">
+              reels pricing
             </a>
             .
           </>

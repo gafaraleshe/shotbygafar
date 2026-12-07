@@ -18,11 +18,21 @@ with a light/dark theme tab.
 | `/`          | Home — intro, selected work, process, services, packages, FAQ |
 | `/services`  | Disciplines, what we shoot, and how a shoot works         |
 | `/pricing`   | Packages, add-ons, and rates (links through to booking)   |
-| `/booking`   | Booking enquiry form (date, shoot type, package, details) |
+| `/booking`   | 4-step booking: package → date & time → details → review   |
 | `/contact`   | Contact form + direct channels (email, phone, WhatsApp)   |
 | `/portfolio` | Sets by style, with a fullscreen viewer                   |
 | `/faq`       | Bookings, pricing, delivery                               |
 | `/links`     | Every link — socials, booking, portfolio, parent studio   |
+
+## Packages & availability
+
+- **Packages, add-ons and prices** live in `lib/packages.ts` — the pricing
+  page, home page, booking wizard and API all read from it.
+- **Availability** lives in `lib/availability.ts`: minimum notice, how far
+  ahead people can book, start times, and `blockedDates` (add `"YYYY-MM-DD"`
+  strings for days you're unavailable).
+- Each booking gets a reference (`SBG-XXXXX`). With `ENQUIRY_FROM` on a
+  verified domain, the client is also emailed a receipt.
 
 ## Booking & contact forms
 
