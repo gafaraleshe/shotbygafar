@@ -94,9 +94,9 @@ const features = [
     Icon: CameraIcon,
   },
   {
-    label: "Presets & Colour Grades",
-    description: "Lightroom presets & LUTs via Gaffy Studios",
-    href: "/shop",
+    label: "Pricing & Packages",
+    description: "Reels, portraits, brand, events & weddings — book online",
+    href: "/pricing",
     Icon: PaletteIcon,
   },
   {

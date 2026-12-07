@@ -35,6 +35,7 @@ import { HeroCarousel } from "@/components/HeroCarousel";
 import { SetCard } from "@/components/portfolio/Sets";
 import { Viewer, buildSlides } from "@/components/portfolio/Viewer";
 import { disciplines } from "@/lib/services";
+import { gbp, packages } from "@/lib/packages";
 import { framesOf, portfolio } from "@/lib/portfolio";
 
 const PROFILE_IMG = "/assets/gafar-profile.jpg";
@@ -74,21 +75,10 @@ const featured = portfolio
   .slice(0, 6);
 const spotlight = portfolio.find(c => c.spotlight);
 
-// From app/pricing/page.tsx.
-const packages = [
-  { name: "Portrait Session", note: "Up to 1 hour · 15+ images", price: "£150" },
-  { name: "Brand Content", note: "Half day · photo + video set", price: "£350" },
-  {
-    name: "Event Coverage",
-    note: "Up to 4 hours · photos + highlight reel",
-    price: "£450",
-  },
-  {
-    name: "Wedding Film & Photo",
-    note: "Up to 8 hours · film + 250+ images",
-    price: "£1,200",
-  },
-];
+// The headline packages, straight from lib/packages (same as /pricing).
+const homePackages = packages.filter(p =>
+  ["reels-content-day", "reels-starter", "portrait", "brand-content", "event-coverage", "wedding"].includes(p.id)
+);
 
 // Three quick answers; the rest are on /faq.
 const quickFaqs = faqGroups.flatMap(g => g.items).filter(i =>
@@ -259,13 +249,6 @@ export default function Home() {
             >
               Gaffy Studios
             </a>
-            . The grades I use are in the{" "}
-            <a
-              className="link"
-              href="/shop"
-            >
-              LUT &amp; preset shop
-            </a>
             , and the code side of me lives at{" "}
             <a
               className="link"
@@ -426,34 +409,40 @@ export default function Home() {
           action={<SectionLink href="/pricing">Full pricing</SectionLink>}
         >
           <ul className="divide-y divide-ink/10 border-y border-ink/10">
-            {packages.map(p => (
-              <li key={p.name}>
+            {homePackages.map(p => (
+              <li key={p.id}>
                 <a
-                  href="/pricing"
+                  href={`/booking?package=${p.id}`}
                   className="group flex items-baseline justify-between gap-4 py-3"
                 >
                   <span>
                     <span className="text-[14px] text-ink sm:text-[14.5px]">
                       {p.name}
                     </span>
+                    {p.featured && (
+                      <span className="ml-2 rounded bg-ink px-1.5 py-0.5 align-[2px] font-mono text-[9px] uppercase tracking-[0.15em] text-paper">
+                        Most booked
+                      </span>
+                    )}
                     <span className="mt-0.5 block font-mono text-[11.5px] tracking-[0.02em] text-ink-faint sm:ml-3 sm:mt-0 sm:inline">
-                      {p.note}
+                      {p.tagline}
                     </span>
                   </span>
                   <span className="shrink-0 font-mono text-[12.5px] text-ink-dim transition-colors group-hover:text-ink">
-                    <span className="text-ink-faint">from </span>
-                    {p.price}
+                    {p.price != null ? gbp(p.price) : "Quote"}
+                    <span className="ml-1.5 text-ink-faint transition-transform group-hover:translate-x-0.5">
+                      →
+                    </span>
                   </span>
                 </a>
               </li>
             ))}
           </ul>
           <p className="mt-3 text-[13px] text-ink-muted">
-            Every shoot is quoted to fit.{" "}
-            <a href="/booking" className="link">
-              Send an enquiry
-            </a>{" "}
-            and I&apos;ll come back within a day.
+            Tap a package to pick a date — nothing to pay until I confirm.{" "}
+            <a href="/booking?package=custom" className="link">
+              Need something else?
+            </a>
           </p>
         </Section>
 

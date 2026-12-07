@@ -14,9 +14,7 @@ const NAV = [
   { label: "Services", href: "/services" },
   { label: "Pricing", href: "/pricing" },
   { label: "Portfolio", href: "/portfolio" },
-  { label: "Shop", href: "/shop" },
   { label: "Contact", href: "/contact" },
-  { label: "FAQ", href: "/faq" },
 ] as const;
 
 // Inner pages sit in a 2xl column; the home sheet is a little wider.
@@ -36,14 +34,17 @@ export function SiteHeader({
         href="/"
         className="font-mono text-sm font-semibold uppercase tracking-[0.2em] text-white"
       >
-        <NameReveal lines={["SHOTBYGAFAR"]} delay={1.3} stagger={0.04} blur={4} />
+        <span className="sr-only">SHOTBYGAFAR</span>
+        <span aria-hidden>
+          <NameReveal lines={["SBG"]} delay={1.3} stagger={0.06} blur={4} />
+        </span>
       </Link>
       <nav className="flex flex-wrap items-center justify-end gap-x-1 gap-y-1">
         {NAV.filter(n => n.href !== active).map(n => (
           <a
             key={n.href}
             href={n.href}
-            className="rounded-full px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-white/80 transition-colors hover:text-white"
+            className={`${n.href === "/services" ? "hidden sm:inline-block " : ""}rounded-full px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-white/80 transition-colors hover:text-white`}
           >
             {n.label}
           </a>
@@ -65,7 +66,6 @@ export function SiteFooter({ width = "max-w-2xl" }: { width?: string }) {
     { label: "Services", href: "/services" },
     { label: "Pricing", href: "/pricing" },
     { label: "Booking", href: "/booking" },
-    { label: "Shop", href: "/shop" },
     { label: "Contact", href: "/contact" },
     { label: "FAQ", href: "/faq" },
     { label: "All Links →", href: "/links" },

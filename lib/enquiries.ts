@@ -107,3 +107,36 @@ export async function sendEnquiry(input: {
     return { delivered: false, reason: "send-failed" };
   }
 }
+
+/**
+ * Email the client a receipt of their booking request. Only sends when a
+ * verified sender is configured (ENQUIRY_FROM on your own domain): Resend's
+ * shared test sender can't email other people.
+ */
+export async function sendClientConfirmation(input: {
+  to: string;
+  subject: string;
+  text: string;
+}): Promise<boolean> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key || !process.env.ENQUIRY_FROM) return false;
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: ENQUIRY_FROM,
+        to: [input.to],
+        subject: input.subject,
+        text: input.text,
+        reply_to: ENQUIRY_TO,
+      }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
