@@ -4,12 +4,12 @@
  * Booking — four steps in the sheet: pick a package (and any add-ons), pick
  * a date and start time, your details, then review and send. Posts to
  * /api/booking, which emails the request (and a receipt to the client when a
- * sender is configured) and records it in Hermite Flow. If email isn't set
+ * sender is configured) and saves it to the studio backend. If email isn't set
  * up the last screen hands the same summary to WhatsApp or email in one tap,
  * so a booking is never lost. ?package=<id> pre-selects a package.
  */
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -193,9 +193,11 @@ function PackageOption({
 function Calendar({
   value,
   onChange,
+  blocked = [],
 }: {
   value: string;
   onChange: (iso: string) => void;
+  blocked?: string[];
 }) {
   const today = useMemo(() => new Date(), []);
   const [view, setView] = useState(() => {
@@ -256,7 +258,7 @@ function Calendar({
         {cells.map((d, i) => {
           if (!d) return <span key={`e${i}`} />;
           const iso = ymd(d);
-          const ok = isBookable(d, today);
+          const ok = isBookable(d, today) && !blocked.includes(iso);
           const on = iso === value;
           return (
             <button
@@ -299,6 +301,14 @@ export function BookingWizard() {
     packageId: preset?.id ?? "",
   }));
   const [step, setStep] = useState(preset ? 1 : 0);
+  // Live availability: days you've blocked and slots already booked.
+  const [taken, setTaken] = useState<{ days: string[]; slots: { date: string; time: string }[] }>({ days: [], slots: [] });
+  useEffect(() => {
+    fetch("/api/availability")
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => d && setTaken({ days: d.days ?? [], slots: d.slots ?? [] }))
+      .catch(() => {});
+  }, []);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<
     "idle" | "sending" | "done" | "fallback"
@@ -348,7 +358,7 @@ export function BookingWizard() {
         body: JSON.stringify(form),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.status === 422 && data.errors) {
+      if ((res.status === 422 || res.status === 409) && data.errors) {
         setErrors(data.errors);
         setStatus("idle");
         setStep(data.errors.packageId ? 0 : data.errors.date || data.errors.time || data.errors.location ? 1 : 2);
@@ -384,7 +394,7 @@ export function BookingWizard() {
         </h2>
         <p className="mt-2 max-w-md text-[14.5px] leading-relaxed text-ink-dim">
           {done
-            ? `Thanks ${form.name.split(" ")[0]} — I'll confirm ${prettyDate(form.date)} within a day by ${form.contactPref.toLowerCase()}. A ${Math.round(DEPOSIT_RATE * 100)}% deposit then locks the date in.`
+            ? `Thanks ${form.name.split(" ")[0]} — I'll confirm ${prettyDate(form.date)} within a day by ${form.contactPref.toLowerCase()}. Check your inbox for a receipt — once I confirm, you'll get a link to pay the ${Math.round(DEPOSIT_RATE * 100)}% deposit by card, Apple Pay or Google Pay.`
             : "Your booking is filled in. Tap below to send it to me on WhatsApp or by email, and I'll confirm within a day."}
         </p>
         {ref && (
@@ -511,7 +521,7 @@ export function BookingWizard() {
                 <Label htmlFor="date" required>
                   Date
                 </Label>
-                <Calendar value={form.date} onChange={v => set("date", v)} />
+                <Calendar value={form.date} onChange={v => set("date", v)} blocked={taken.days} />
                 <FieldError message={errors.date} />
               </div>
               <div>
@@ -519,21 +529,28 @@ export function BookingWizard() {
                   Start time{pkg ? ` · about ${pkg.hours} hr${pkg.hours > 1 ? "s" : ""}` : ""}
                 </Label>
                 <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
-                  {timeSlots.map(t => (
+                  {timeSlots.map(t => {
+                    const gone = taken.slots.some(x => x.date === form.date && x.time === t);
+                    return (
                     <button
                       key={t}
                       type="button"
+                      disabled={gone}
                       onClick={() => set("time", t)}
                       aria-pressed={form.time === t}
+                      title={gone ? "Already booked" : undefined}
                       className={`rounded-md border py-2 font-mono text-[12.5px] transition-colors ${
-                        form.time === t
+                        gone
+                          ? "border-ink/10 text-ink-faint/60 line-through"
+                          : form.time === t
                           ? "border-ink bg-ink text-paper"
                           : "border-ink/15 bg-tile text-ink hover:border-ink/40"
                       }`}
                     >
                       {t}
                     </button>
-                  ))}
+                    );
+                  })}
                 </div>
                 <FieldError message={errors.time} />
               </div>

@@ -28,52 +28,46 @@ with a light/dark theme tab.
 
 - **Packages, add-ons and prices** live in `lib/packages.ts` — the pricing
   page, home page, booking wizard and API all read from it.
-- **Availability** lives in `lib/availability.ts`: minimum notice, how far
-  ahead people can book, start times, and `blockedDates` (add `"YYYY-MM-DD"`
-  strings for days you're unavailable).
-- Each booking gets a reference (`SBG-XXXXX`). With `ENQUIRY_FROM` on a
-  verified domain, the client is also emailed a receipt.
+- **Start times, notice and how far ahead** live in `lib/availability.ts`.
+  Day-to-day blocking is done in the studio (`/studio/availability`); booked
+  slots disappear from the public calendar automatically.
 
-## Booking & contact forms
+## The backend — run the business from `/studio`
 
-`/booking` and `/contact` post to the `/api/booking` and `/api/contact`
-routes. Delivery is **best-effort and self-contained**:
+Everything is tracked in Postgres: clients, bookings, invoices, payments and a
+timeline per booking. The flow is automated end to end:
 
-- **With email configured** — set `RESEND_API_KEY` (and optionally
-  `ENQUIRY_TO` / `ENQUIRY_FROM`) and enquiries are emailed via
-  [Resend](https://resend.com); the visitor sees a confirmation.
-- **Without it** — the route still validates and responds, and the form
-  falls back to a pre-filled **mailto / WhatsApp** message so no enquiry is
-  lost. Nothing is required to run the site.
+| Step | What happens automatically |
+| --- | --- |
+| Client books on `/booking` | Saved; you get an email; client gets a receipt |
+| You tap **Accept** in the studio | Deposit invoice (30%, editable) emailed with a pay link |
+| Client pays on `/pay/…` (card, Apple Pay, Google Pay via Stripe) | Booking confirmed; confirmation + calendar link to both of you |
+| Day before the shoot | Client gets a reminder |
+| You tap **Mark as shot** | Balance invoice emailed |
+| Client pays balance | Marked paid in full; thank-you + Instagram review ask |
+| Every morning (Vercel Cron) | Unpaid-invoice reminders (up to 3) and your daily digest |
 
-| Env var          | Default                         | Purpose                    |
-| ---------------- | ------------------------------- | -------------------------- |
-| `RESEND_API_KEY` | —                               | Enables email delivery     |
-| `ENQUIRY_TO`     | `contact@shotbygafar.com`       | Where enquiries are sent   |
-| `ENQUIRY_FROM`   | `SHOTBYGAFAR <onboarding@resend.dev>` | Verified sender      |
+The studio also has manual bookings (for DMs/calls), extra invoices, mark-paid
+for cash/bank transfer, reschedule, notes, client profiles, a money view and
+CSV exports for your accountant.
 
-Edit packages/rates in `app/pricing/page.tsx` and services in
-`app/services/page.tsx`.
+### Environment variables (Vercel → Project → Settings → Environment Variables)
 
-## Hermite Flow (bookings → invoices + CRM)
+| Env var | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Postgres connection string (Neon via the Vercel Marketplace, or Supabase). Tables create themselves. |
+| `STUDIO_PASSWORD` | Your password for `/studio` |
+| `RESEND_API_KEY` | Email delivery via [Resend](https://resend.com) |
+| `ENQUIRY_FROM` | Sender on your verified domain, e.g. `SHOTBYGAFAR <bookings@shotbygafar.com>` — needed to email clients |
+| `ENQUIRY_TO` | Where your notifications go (default `contact@shotbygafar.com`) |
+| `STRIPE_SECRET_KEY` | `sk_live_…` — online payments |
+| `STRIPE_WEBHOOK_SECRET` | `whsec_…` from a webhook to `/api/stripe/webhook` (events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`) |
+| `CRON_SECRET` | Any long random string — secures the daily automation |
+| `BANK_DETAILS` | Optional: bank transfer details shown on invoices |
+| `SITE_URL` | Optional: defaults to `https://www.shotbygafar.com` |
 
-Booking enquiries are also forwarded to **Hermite Flow** (Gaffy Studios' CRM +
-invoicing, at flow.hermitelabs.com). When configured, each booking creates a
-CRM record, a client, and a draft invoice from the package price — and can email
-it via Resend. Delivery is best-effort: if Hermite Flow is down, the enquiry
-email still goes out. See `lib/hermite.ts`.
-
-Manage the pipeline in-house at **`/studio`** (a read-only CRM backed by the
-Hermite Flow API; the API key stays server-side behind `/api/studio`).
-
-| Env var                 | Default | Purpose                                                    |
-| ----------------------- | ------- | ---------------------------------------------------------- |
-| `HERMITE_FLOW_API_URL`  | —       | Hermite Flow origin, e.g. `https://flow.hermitelabs.com`   |
-| `HERMITE_FLOW_API_KEY`  | —       | Owner API key (`ifk_live_…`) from Settings → Integrations  |
-| `HERMITE_FLOW_AUTO_SEND`| `false` | `true` to email the invoice on booking (else draft only)   |
-| `STUDIO_TOKEN`          | —       | Access code that unlocks `/studio` (required to enable it) |
-
-> Legacy `INVOICEFLOW_API_URL` / `INVOICEFLOW_API_KEY` are accepted as fallbacks.
+Without a database the booking form still works: requests are emailed (or
+sent via a prefilled WhatsApp/email) so nothing is lost.
 
 ## Portfolio
 

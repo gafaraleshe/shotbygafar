@@ -53,23 +53,63 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SHOTBYGAFAR — Photography · Videography · Cinematography",
+  title: "SHOTBYGAFAR — Instagram Reels, Photography & Film · Portsmouth & UK",
   description:
-    "SHOTBYGAFAR — professional photography, videography, and cinematography in the UK. Capturing moments that tell your story: portraits, weddings, events, and brand content. Part of Gaffy Studios Ltd.",
+    "Book SHOTBYGAFAR for Instagram reels and content days, portraits, brand content, events and weddings. Portsmouth-based, shooting across the UK. Reels from £180 — book online in a minute.",
+  keywords: [
+    "Instagram reels videographer",
+    "content creator Portsmouth",
+    "photographer Portsmouth",
+    "event photographer UK",
+    "brand content videographer",
+    "wedding videographer",
+    "SHOTBYGAFAR",
+  ],
   icons: { icon: "/favicon.svg" },
   openGraph: {
     title: "SHOTBYGAFAR — Photography · Videography · Cinematography",
     description:
-      "Capturing moments that tell your story. Portraits, weddings, events, and brand content across the UK.",
+      "Instagram reels, portraits, brand content, events and weddings across the UK. Book online in a minute.",
     type: "website",
+    url: "https://www.shotbygafar.com",
+    siteName: "SHOTBYGAFAR",
+    locale: "en_GB",
   },
-  metadataBase: new URL("https://shotbygafar.com"),
+  metadataBase: new URL("https://www.shotbygafar.com"),
+  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
+};
+
+// Tells Google who you are, what you shoot, where, and where you're on social.
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "SHOTBYGAFAR",
+  description:
+    "Instagram reels, photography and film — portraits, brand content, events and weddings.",
+  url: "https://www.shotbygafar.com",
+  image: "https://www.shotbygafar.com/assets/gafar-profile.jpg",
+  telephone: "+447882655541",
+  email: "contact@shotbygafar.com",
+  priceRange: "££",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Portsmouth",
+    addressCountry: "GB",
+  },
+  areaServed: { "@type": "Country", name: "United Kingdom" },
+  founder: { "@type": "Person", name: "Gafar Aleshe" },
+  parentOrganization: { "@type": "Organization", name: "Gaffy Studios Ltd", url: "https://gaffystudios.com" },
+  sameAs: [
+    "https://www.instagram.com/shot.by.gafar/",
+    "https://tiktok.com/@gafaraleshe",
+    "https://www.youtube.com/@gafaraleshe",
+  ],
 };
 
 export default function RootLayout({
@@ -83,6 +123,10 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${archivo.variable} ${dmSerif.variable} ${geist.variable} ${caveat.variable} ${geistMono.variable}`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }}
+        />
         <Providers>{children}</Providers>
       </body>
     </html>
