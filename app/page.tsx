@@ -32,6 +32,7 @@ import {
 } from "@/components/Sheet";
 import { FaqList, faqGroups } from "@/components/Faq";
 import { HeroCarousel } from "@/components/HeroCarousel";
+import { HomeHero } from "@/components/HomeHero";
 import { SetCard } from "@/components/portfolio/Sets";
 import { Viewer, buildSlides } from "@/components/portfolio/Viewer";
 import { disciplines } from "@/lib/services";
@@ -150,7 +151,15 @@ export default function Home() {
   };
 
   return (
-    <Sheet active="/" hero={<HeroCarousel onOpen={openAt} />}>
+    <Sheet
+      active="/"
+      hero={
+        <>
+          <HomeHero />
+          <HeroCarousel onOpen={openAt} />
+        </>
+      }
+    >
       {/* ── Header ── */}
       <header>
         <motion.div
@@ -167,14 +176,14 @@ export default function Home() {
               className="size-11 shrink-0 rounded-full border border-ink/10 object-cover grayscale transition duration-500 hover:grayscale-0"
             />
             <div>
-              <h1 className="text-[17px] font-medium tracking-[-0.015em] text-ink sm:text-[18px]">
+              <h2 className="text-[17px] font-medium tracking-[-0.015em] text-ink sm:text-[18px]">
                 <NameReveal
                   lines={["SHOTBYGAFAR"]}
                   delay={0.2}
                   stagger={0.03}
                   blur={4}
                 />
-              </h1>
+              </h2>
               <p className="mt-0.5 text-[14px] text-ink-muted sm:text-[14.5px]">
                 Photography &amp; film{" "}
                 <span className="whitespace-nowrap text-ink-faint">
