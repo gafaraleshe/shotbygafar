@@ -115,6 +115,13 @@ export default function Pricing() {
             </li>
             <li>· Prices are starting points, excl. VAT where applicable.</li>
             <li>· UK-wide travel — the first 30 miles are included.</li>
+            <li>
+              · Cancellations and usage are covered in the{" "}
+              <a href="/terms" className="link">
+                terms
+              </a>
+              .
+            </li>
           </ul>
           <a
             href="/booking"

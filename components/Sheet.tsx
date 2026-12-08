@@ -62,6 +62,18 @@ export function Sheet({
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <a
+              href="/faq"
+              className="font-mono text-[11.5px] tracking-[0.02em] text-ink-muted transition-colors hover:text-ink"
+            >
+              FAQ
+            </a>
+            <a
+              href="/terms"
+              className="font-mono text-[11.5px] tracking-[0.02em] text-ink-muted transition-colors hover:text-ink"
+            >
+              Terms
+            </a>
+            <a
               href={`mailto:${EMAIL}`}
               className="font-mono text-[11.5px] tracking-[0.02em] text-ink-muted transition-colors hover:text-ink"
             >
