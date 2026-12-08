@@ -4,7 +4,7 @@ import { Sheet, SheetIntro } from "@/components/Sheet";
 
 import { BookingWizard } from "./BookingWizard";
 
-const WHATSAPP_URL = "https://wa.me/447882655541";
+const INSTAGRAM_DM = "https://ig.me/m/shot.by.gafar";
 
 export const metadata: Metadata = {
   title: "Book a shoot — SHOTBYGAFAR",
@@ -19,8 +19,8 @@ export default function Booking() {
         <p>
           Pick a package, a date and a start time. Nothing to pay now — I
           confirm within a day, then a deposit locks it in. Rather talk first?{" "}
-          <a className="link" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-            WhatsApp me
+          <a className="link" href={INSTAGRAM_DM} target="_blank" rel="noreferrer">
+            DM me on Instagram
           </a>
           .
         </p>

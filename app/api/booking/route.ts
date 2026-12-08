@@ -148,7 +148,7 @@ export async function POST(request: Request) {
         `Where:     ${values.location}`,
         total != null ? `Estimate:  ${gbp(total)} — a ${Math.round(DEPOSIT_RATE * 100)}% deposit (${gbp(total * DEPOSIT_RATE)}) secures the date.` : `Estimate:  I'll send a quote.`,
         ``,
-        `Questions? Reply to this email or message me on WhatsApp: https://wa.me/447882655541`,
+        `Questions? Reply to this email or DM me on Instagram: https://ig.me/m/shot.by.gafar`,
         ``,
         `— Gafar, SHOTBYGAFAR`,
       ].join("\n"),

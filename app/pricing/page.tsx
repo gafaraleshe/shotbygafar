@@ -114,7 +114,7 @@ export default function Pricing() {
               the balance is due on delivery.
             </li>
             <li>· Prices are starting points, excl. VAT where applicable.</li>
-            <li>· UK-wide travel — the first 30 miles from Portsmouth are included.</li>
+            <li>· UK-wide travel — the first 30 miles are included.</li>
           </ul>
           <a
             href="/booking"

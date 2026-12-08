@@ -53,13 +53,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SHOTBYGAFAR — Instagram Reels, Photography & Film · Portsmouth & UK",
+  title: "SHOTBYGAFAR — Instagram Reels, Photography & Film · UK",
   description:
-    "Book SHOTBYGAFAR for Instagram reels and content days, portraits, brand content, events and weddings. Portsmouth-based, shooting across the UK. Reels from £180 — book online in a minute.",
+    "Book SHOTBYGAFAR for Instagram reels and content days, portraits, brand content, events and weddings, shooting across the UK. Reels from £180 — book online in a minute.",
   keywords: [
     "Instagram reels videographer",
-    "content creator Portsmouth",
-    "photographer Portsmouth",
+    "UK content creator",
+    "UK photographer",
     "event photographer UK",
     "brand content videographer",
     "wedding videographer",
@@ -94,14 +94,8 @@ const businessJsonLd = {
     "Instagram reels, photography and film — portraits, brand content, events and weddings.",
   url: "https://www.shotbygafar.com",
   image: "https://www.shotbygafar.com/assets/gafar-profile.jpg",
-  telephone: "+447882655541",
   email: "contact@shotbygafar.com",
   priceRange: "££",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Portsmouth",
-    addressCountry: "GB",
-  },
   areaServed: { "@type": "Country", name: "United Kingdom" },
   founder: { "@type": "Person", name: "Gafar Aleshe" },
   parentOrganization: { "@type": "Organization", name: "Gaffy Studios Ltd", url: "https://gaffystudios.com" },

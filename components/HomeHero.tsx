@@ -111,7 +111,7 @@ export function HomeHero() {
           className="mt-6 max-w-xl text-[15px] leading-relaxed text-white/75 sm:text-[17px]"
         >
           Reels that stop the scroll, portraits, brand content, events and weddings —
-          shot, edited and graded by Gafar. Portsmouth-based, across the UK.
+          shot, edited and graded by Gafar, across the UK.
         </motion.p>
 
         <motion.div

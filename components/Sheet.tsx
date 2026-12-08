@@ -13,9 +13,8 @@ import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { process } from "@/lib/services";
 
 export const EMAIL = "contact@shotbygafar.com";
-export const PHONE = "+44 788 265 5541";
-export const PHONE_HREF = "tel:+447882655541";
-export const WHATSAPP_URL = "https://wa.me/447882655541";
+// Instagram DMs — the quick way to reach me without a phone number.
+export const INSTAGRAM_DM = "https://ig.me/m/shot.by.gafar";
 export const SHEET_WIDTH = "max-w-[760px]";
 
 const DOTTED = {
@@ -63,12 +62,6 @@ export function Sheet({
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <a
-              href={PHONE_HREF}
-              className="font-mono text-[11.5px] tracking-[0.02em] text-ink-muted transition-colors hover:text-ink"
-            >
-              {PHONE}
-            </a>
-            <a
               href={`mailto:${EMAIL}`}
               className="font-mono text-[11.5px] tracking-[0.02em] text-ink-muted transition-colors hover:text-ink"
             >
@@ -97,12 +90,12 @@ function MobileBookBar() {
           Book a shoot
         </a>
         <a
-          href={WHATSAPP_URL}
+          href={INSTAGRAM_DM}
           target="_blank"
           rel="noreferrer"
           className="flex items-center justify-center rounded-lg border border-white/25 px-4 py-2.5 text-[14px] font-medium text-white"
         >
-          WhatsApp
+          DM me
         </a>
       </div>
     </>

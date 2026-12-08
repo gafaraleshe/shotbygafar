@@ -76,12 +76,6 @@ const features = [
     Icon: MailIcon,
   },
   {
-    label: "WhatsApp",
-    description: "+44 788 265 5541 — quick enquiries",
-    href: "https://wa.me/447882655541",
-    Icon: GlobeIcon,
-  },
-  {
     label: "Instagram Feed",
     description: "Latest portraits, weddings & reels — @shot.by.gafar",
     href: "https://www.instagram.com/shot.by.gafar/",

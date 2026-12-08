@@ -26,7 +26,7 @@ import {
   INSTAGRAM,
   OWNER_EMAIL,
   SITE_URL,
-  WHATSAPP,
+  INSTAGRAM_DM,
   firstName,
   mailClient,
   mailOwner,
@@ -51,7 +51,7 @@ function gcalLink(b: Booking) {
     text: `SHOTBYGAFAR — ${b.package_name}`,
     dates: `${start}/${end}`,
     location: b.location,
-    details: `Booking ${b.ref}. Questions: ${WHATSAPP}`,
+    details: `Booking ${b.ref}. Questions: ${INSTAGRAM_DM}`,
     ctz: "Europe/London",
   });
   return `https://calendar.google.com/calendar/render?${q}`;
@@ -128,9 +128,9 @@ export async function submitBooking(input: {
           ...shootLines(booking),
           `• Estimate  ${estimate}`,
           `Once I confirm, you'll get a link to pay a ${Math.round(DEPOSIT_RATE * 100)}% deposit (card, Apple Pay or Google Pay) — that locks the date in.`,
-          `Questions? Just reply to this email or message me on WhatsApp.`,
+          `Questions? Just reply to this email or DM me on Instagram.`,
         ],
-        button: { label: "Message on WhatsApp", href: WHATSAPP },
+        button: { label: "DM on Instagram", href: INSTAGRAM_DM },
       }),
     ]).then(([owner, cli]) =>
       logEvent(
@@ -450,9 +450,9 @@ export async function runDaily(): Promise<Record<string, number>> {
         `Hi ${firstName(b.client.name)},`,
         `Quick reminder that we're shooting tomorrow.`,
         ...shootLines(b),
-        `Running late or need to change anything? Message me on WhatsApp.`,
+        `Running late or need to change anything? Reply to this email or DM me on Instagram.`,
       ],
-      button: { label: "WhatsApp me", href: WHATSAPP },
+      button: { label: "DM me on Instagram", href: INSTAGRAM_DM },
     });
     if (ok) {
       await sql`update bookings set reminders = array_append(reminders, 'day-before') where id = ${b.id}`;

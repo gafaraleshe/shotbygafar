@@ -14,7 +14,7 @@ export const SITE_URL = (
   process.env.SITE_URL || "https://www.shotbygafar.com"
 ).replace(/\/+$/, "");
 export const OWNER_EMAIL = process.env.ENQUIRY_TO || "contact@shotbygafar.com";
-export const WHATSAPP = "https://wa.me/447882655541";
+export const INSTAGRAM_DM = "https://ig.me/m/shot.by.gafar";
 export const INSTAGRAM = "https://www.instagram.com/shot.by.gafar/";
 
 const FROM = process.env.ENQUIRY_FROM || "SHOTBYGAFAR <onboarding@resend.dev>";
@@ -57,7 +57,7 @@ function render(mail: Mail): { html: string; text: string } {
 ${paras}${button}
 <p style="margin:26px 0 0;padding-top:16px;border-top:1px solid #eee;font:12px/1.6 ui-monospace,Menlo,monospace;color:#888">
 SHOTBYGAFAR · Gaffy Studios Ltd<br>
-<a href="${INSTAGRAM}" style="color:#888">Instagram</a> · <a href="${WHATSAPP}" style="color:#888">WhatsApp</a> · <a href="${SITE_URL}" style="color:#888">shotbygafar.com</a>
+<a href="${INSTAGRAM}" style="color:#888">Instagram</a> · <a href="${INSTAGRAM_DM}" style="color:#888">Message</a> · <a href="${SITE_URL}" style="color:#888">shotbygafar.com</a>
 </p></div></body></html>`;
   const text = [
     ...mail.body.map(p => (p.startsWith("• ") ? p.slice(2) : p)),

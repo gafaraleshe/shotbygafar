@@ -19,7 +19,7 @@ with a light/dark theme tab.
 | `/services`  | Disciplines, what we shoot, and how a shoot works         |
 | `/pricing`   | Packages, add-ons, and rates (links through to booking)   |
 | `/booking`   | 4-step booking: package → date & time → details → review   |
-| `/contact`   | Contact form + direct channels (email, phone, WhatsApp)   |
+| `/contact`   | Contact form + direct channels (email, Instagram)         |
 | `/portfolio` | Sets by style, with a fullscreen viewer                   |
 | `/faq`       | Bookings, pricing, delivery                               |
 | `/links`     | Every link — socials, booking, portfolio, parent studio   |
@@ -67,7 +67,7 @@ CSV exports for your accountant.
 | `SITE_URL` | Optional: defaults to `https://www.shotbygafar.com` |
 
 Without a database the booking form still works: requests are emailed (or
-sent via a prefilled WhatsApp/email) so nothing is lost.
+sent via a prefilled email) so nothing is lost.
 
 ## Portfolio
 
@@ -122,5 +122,4 @@ npx vercel --prod # production
 ## Contact
 
 - Email: contact@shotbygafar.com
-- Phone / WhatsApp: +44 788 265 5541
 - Instagram: [@shot.by.gafar](https://www.instagram.com/shot.by.gafar/)

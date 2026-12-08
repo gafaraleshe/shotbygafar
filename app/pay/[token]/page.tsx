@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { CheckCircle2, Lock } from "lucide-react";
 import type { Booking, Client, Invoice } from "@/lib/db";
 import { db, dbConfigured } from "@/lib/db";
-import { WHATSAPP, pounds, prettyDate } from "@/lib/mail";
+import { INSTAGRAM_DM, OWNER_EMAIL, pounds, prettyDate } from "@/lib/mail";
 import { getCheckout, stripeConfigured } from "@/lib/stripe";
 import { recordPayment } from "@/lib/workflow";
 
@@ -129,8 +129,12 @@ export default async function Pay({
 
         <p className="mt-8 text-center text-[13px] text-ink-muted">
           Questions?{" "}
-          <a className="link" href={WHATSAPP} target="_blank" rel="noreferrer">
-            WhatsApp me
+          <a className="link" href={`mailto:${OWNER_EMAIL}`}>
+            Email me
+          </a>{" "}
+          or{" "}
+          <a className="link" href={INSTAGRAM_DM} target="_blank" rel="noreferrer">
+            DM on Instagram
           </a>
         </p>
       </main>
