@@ -27,12 +27,20 @@ export const faqGroups: { title: string; items: QA[] }[] = [
         ),
       },
       {
+        q: "What if I need to cancel or reschedule?",
+        a: "With more than 48 hours' notice, your deposit stays as credit toward a new date within 90 days. With less than 48 hours' notice, the deposit is forfeited. If I ever have to cancel for reasons outside my control, you'll get a new date or a refund.",
+      },
+      {
+        q: "How do I pay?",
+        a: "Securely through Stripe by card, Apple Pay or Google Pay — your invoice comes with a pay link. Prices are in GBP, and I never see or store your card details.",
+      },
+      {
         q: "How far ahead should I book?",
         a: "As early as you can for weddings, concerts and big events, since dates go first. Portraits, birthdays and brand shoots can often be turned around much sooner — just ask.",
       },
       {
         q: "Is there a deposit?",
-        a: "Yes. Once we've agreed the package, shot list and timeline, a deposit locks in your date.",
+        a: "Yes — a 30% non-refundable deposit locks in your date once we've agreed the package, shot list and timeline. The balance is due on delivery.",
       },
     ],
   },
@@ -85,6 +93,10 @@ export const faqGroups: { title: string; items: QA[] }[] = [
         q: "Can I use the photos commercially?",
         a: "Portrait and personal shoots come with personal usage rights. Brand shoots include a commercial usage licence — tell me how you'll use the images and I'll make sure the licence fits.",
       },
+      {
+        q: "Who owns the photos and videos?",
+        a: "I keep the copyright; you get a licence to use your deliverables as agreed. I may share work in my portfolio and on social media — if you'd rather I didn't, just say so in writing before the shoot.",
+      },
     ],
   },
   {
@@ -107,6 +119,19 @@ export const faqGroups: { title: string; items: QA[] }[] = [
       {
         q: "Can I add more images or time?",
         a: "Yes — an extra hour of coverage is £90 and every additional 10 edited images is £40.",
+      },
+      {
+        q: "Where can I read the full terms?",
+        a: (
+          <>
+            Everything about bookings, payments, cancellations and usage is in
+            the{" "}
+            <a href="/terms" className="link">
+              terms
+            </a>
+            .
+          </>
+        ),
       },
       {
         q: "How do the reels packages work?",
