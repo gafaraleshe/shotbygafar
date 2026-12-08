@@ -17,7 +17,6 @@ import {
   InstagramGlyph,
   MailGlyph,
   TikTokGlyph,
-  WhatsAppGlyph,
   YouTubeGlyph,
 } from "@/components/BrandIcons";
 import {
@@ -27,7 +26,7 @@ import {
   Section,
   SectionLink,
   Sheet,
-  WHATSAPP_URL,
+  INSTAGRAM_DM,
   softRise,
 } from "@/components/Sheet";
 import { FaqList, faqGroups } from "@/components/Faq";
@@ -59,7 +58,6 @@ const profiles = [
     href: "https://www.youtube.com/@gafaraleshe",
     Icon: YouTubeGlyph,
   },
-  { label: "WhatsApp", href: WHATSAPP_URL, Icon: WhatsAppGlyph },
   { label: "Email", href: `mailto:${EMAIL}`, Icon: MailGlyph },
 ];
 
@@ -283,13 +281,13 @@ export default function Home() {
             Book a shoot
           </a>
           <a
-            href={WHATSAPP_URL}
+            href={INSTAGRAM_DM}
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-1.5 rounded-lg border border-ink/15 bg-tile px-3.5 py-2 text-[13.5px] font-medium text-ink transition-colors hover:bg-tile-hover sm:text-[14px]"
           >
-            <WhatsAppGlyph size={15} />
-            WhatsApp
+            <InstagramGlyph size={15} />
+            DM on Instagram
           </a>
           <BookingNow />
         </motion.div>

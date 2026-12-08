@@ -8,7 +8,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Check, Mail, MapPin, Phone } from "lucide-react";
+import { Check, Mail, MapPin } from "lucide-react";
 import { InstagramIcon } from "@/components/LinkIcons";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import {
@@ -24,7 +24,6 @@ const DOTTED = {
 } as const;
 
 const CONTACT_EMAIL = "contact@shotbygafar.com";
-const WHATSAPP = "447882655541";
 
 type Form = {
   name: string;
@@ -105,9 +104,6 @@ export default function Contact() {
     form.subject ? `${form.subject} (${form.name})` : `Message from ${form.name}`,
   )}&body=${encodeURIComponent(buildSummary(form))}`;
 
-  const whatsappHref = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
-    buildSummary(form),
-  )}`;
 
   return (
     <div className="min-h-screen px-4 py-6 sm:px-8 sm:py-8">
@@ -142,11 +138,13 @@ export default function Contact() {
               {CONTACT_EMAIL}
             </a>
             <a
-              href="tel:+447882655541"
+              href="https://ig.me/m/shot.by.gafar"
+              target="_blank"
+              rel="noreferrer"
               className="flex items-center gap-3 font-mono text-[12px] text-ink-soft transition-colors hover:text-ink"
             >
-              <Phone className="h-4 w-4 text-ink-faint" />
-              +44 788 265 5541
+              <span className="h-4 w-4 text-ink-faint"><InstagramIcon /></span>
+              @shot.by.gafar
             </a>
             <p className="flex items-center gap-3 font-mono text-[12px] text-ink-soft">
               <MapPin className="h-4 w-4 text-ink-faint" />
@@ -199,7 +197,7 @@ export default function Contact() {
                 Almost there
               </h2>
               <p className="mx-auto mt-2 max-w-sm font-mono text-[12px] leading-relaxed text-ink-dim">
-                Send your message straight to us by email or WhatsApp and
+                Send your message straight to us by email or Instagram and
                 we&apos;ll reply as soon as we can.
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
@@ -210,12 +208,12 @@ export default function Contact() {
                   Send by Email
                 </a>
                 <a
-                  href={whatsappHref}
+                  href="https://ig.me/m/shot.by.gafar"
                   target="_blank"
                   rel="noreferrer"
                   className="rounded-md border border-ink/20 bg-tile px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wide text-ink transition-colors hover:bg-tile-hover"
                 >
-                  Send by WhatsApp
+                  DM on Instagram
                 </a>
               </div>
             </div>

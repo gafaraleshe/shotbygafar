@@ -5,7 +5,7 @@
  * a date and start time, your details, then review and send. Posts to
  * /api/booking, which emails the request (and a receipt to the client when a
  * sender is configured) and saves it to the studio backend. If email isn't set
- * up the last screen hands the same summary to WhatsApp or email in one tap,
+ * up the last screen hands the same summary to email in one tap,
  * so a booking is never lost. ?package=<id> pre-selects a package.
  */
 
@@ -20,8 +20,8 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { WhatsAppGlyph } from "@/components/BrandIcons";
-import { EASE_OUT, EMAIL, WHATSAPP_URL } from "@/components/Sheet";
+import { InstagramGlyph } from "@/components/BrandIcons";
+import { EASE_OUT, EMAIL, INSTAGRAM_DM } from "@/components/Sheet";
 import { FieldError, Input, Label, Textarea } from "@/components/FormControls";
 import {
   CUSTOM,
@@ -372,7 +372,6 @@ export function BookingWizard() {
   }
 
   const text = summary(form, ref || undefined);
-  const waHref = `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
   const mailHref = `mailto:${EMAIL}?subject=${encodeURIComponent(
     `Booking request — ${pkg?.name ?? "Shoot"} (${form.name})`
   )}&body=${encodeURIComponent(text)}`;
@@ -395,7 +394,7 @@ export function BookingWizard() {
         <p className="mt-2 max-w-md text-[14.5px] leading-relaxed text-ink-dim">
           {done
             ? `Thanks ${form.name.split(" ")[0]} — I'll confirm ${prettyDate(form.date)} within a day by ${form.contactPref.toLowerCase()}. Check your inbox for a receipt — once I confirm, you'll get a link to pay the ${Math.round(DEPOSIT_RATE * 100)}% deposit by card, Apple Pay or Google Pay.`
-            : "Your booking is filled in. Tap below to send it to me on WhatsApp or by email, and I'll confirm within a day."}
+            : "Your booking is filled in. Tap below to send it to me by email, and I'll confirm within a day."}
         </p>
         {ref && (
           <p className="mt-4 font-mono text-[12px] text-ink-muted">
@@ -405,12 +404,12 @@ export function BookingWizard() {
         <div className="mt-6 flex flex-wrap gap-2">
           {!done && (
             <>
-              <a href={waHref} target="_blank" rel="noreferrer" className={btnPrimary}>
-                <WhatsAppGlyph size={15} />
-                Send on WhatsApp
-              </a>
-              <a href={mailHref} className={btnSecondary}>
+              <a href={mailHref} className={btnPrimary}>
                 Send by email
+              </a>
+              <a href={INSTAGRAM_DM} target="_blank" rel="noreferrer" className={btnSecondary}>
+                <InstagramGlyph size={15} />
+                DM on Instagram
               </a>
             </>
           )}
@@ -425,8 +424,8 @@ export function BookingWizard() {
             </a>
           )}
           {done && (
-            <a href={waHref} target="_blank" rel="noreferrer" className={btnSecondary}>
-              <WhatsAppGlyph size={15} />
+            <a href={INSTAGRAM_DM} target="_blank" rel="noreferrer" className={btnSecondary}>
+              <InstagramGlyph size={15} />
               Message me
             </a>
           )}
@@ -567,7 +566,7 @@ export function BookingWizard() {
                 />
                 <FieldError message={errors.location} />
                 <p className="mt-1.5 font-mono text-[11px] text-ink-faint">
-                  Based in Portsmouth — first 30 miles of travel included.
+                  UK-wide — the first 30 miles of travel are included.
                 </p>
               </div>
             </div>

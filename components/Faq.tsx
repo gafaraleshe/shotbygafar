@@ -20,7 +20,7 @@ export const faqGroups: { title: string; items: QA[] }[] = [
             <a href="/booking" className="link">
               booking page
             </a>{" "}
-            — it takes a minute. Or message me on WhatsApp, or email {EMAIL}.
+            — it takes a minute. Or DM me on Instagram (@shot.by.gafar), or email {EMAIL}.
             I&apos;ll confirm within a day, then a 30% deposit secures the
             date.
           </>
