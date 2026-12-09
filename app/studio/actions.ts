@@ -11,7 +11,8 @@ import {
   signIn,
   signOut,
 } from "@/lib/auth";
-import { type Invoice, db, getBooking, logEvent } from "@/lib/db";
+import { WEEKDAYS, timeSlots } from "@/lib/availability";
+import { type Invoice, db, getBooking, logEvent, saveSchedule } from "@/lib/db";
 import { addOns, packageById } from "@/lib/packages";
 import {
   acceptBooking,
@@ -206,5 +207,20 @@ export async function unblockDate(form: FormData) {
   await requireStudio();
   const sql = await db();
   await sql`delete from blocked_dates where day = ${str(form, "day")}`;
+  revalidatePath("/studio", "layout");
+}
+
+// ── Weekly hours ──
+
+export async function saveHours(form: FormData) {
+  await requireStudio();
+  const weekly = WEEKDAYS.map((_, day) =>
+    timeSlots.filter(t => form.get(`d${day}-${t}`) === "on")
+  );
+  await saveSchedule({
+    weekly,
+    minNoticeDays: Number(str(form, "minNoticeDays")),
+    maxDaysAhead: Number(str(form, "maxDaysAhead")),
+  });
   revalidatePath("/studio", "layout");
 }

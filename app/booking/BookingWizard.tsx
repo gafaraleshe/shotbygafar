@@ -19,6 +19,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  UserRound,
 } from "lucide-react";
 import { InstagramGlyph } from "@/components/BrandIcons";
 import { EASE_OUT, EMAIL, INSTAGRAM_DM } from "@/components/Sheet";
@@ -34,7 +35,14 @@ import {
   packagesIn,
   type Package,
 } from "@/lib/packages";
-import { isBookable, timeSlots, ymd } from "@/lib/availability";
+import {
+  DEFAULT_SCHEDULE,
+  type Schedule,
+  fromYmd,
+  isBookable,
+  slotsFor,
+  ymd,
+} from "@/lib/availability";
 
 type Form = {
   packageId: string;
@@ -194,10 +202,12 @@ function Calendar({
   value,
   onChange,
   blocked = [],
+  schedule = DEFAULT_SCHEDULE,
 }: {
   value: string;
   onChange: (iso: string) => void;
   blocked?: string[];
+  schedule?: Schedule;
 }) {
   const today = useMemo(() => new Date(), []);
   const [view, setView] = useState(() => {
@@ -258,7 +268,7 @@ function Calendar({
         {cells.map((d, i) => {
           if (!d) return <span key={`e${i}`} />;
           const iso = ymd(d);
-          const ok = isBookable(d, today) && !blocked.includes(iso);
+          const ok = isBookable(d, today, schedule) && !blocked.includes(iso);
           const on = iso === value;
           return (
             <button
@@ -292,23 +302,41 @@ const btnSecondary =
 
 // ── Wizard ──
 
-export function BookingWizard() {
+/** A signed-in client's details, to skip retyping them. */
+export type Me = { name: string; email: string; phone: string; instagram: string };
+
+export function BookingWizard({ me }: { me?: Me | null }) {
   const params = useSearchParams();
   const preset = packageById(params.get("package") ?? "");
 
   const [form, setForm] = useState<Form>(() => ({
     ...EMPTY,
+    ...(me ?? {}),
     packageId: preset?.id ?? "",
   }));
   const [step, setStep] = useState(preset ? 1 : 0);
-  // Live availability: days you've blocked and slots already booked.
-  const [taken, setTaken] = useState<{ days: string[]; slots: { date: string; time: string }[] }>({ days: [], slots: [] });
+  // Live availability: your weekly hours, days you've blocked and slots
+  // already booked.
+  const [taken, setTaken] = useState<{
+    days: string[];
+    slots: { date: string; time: string }[];
+    schedule: Schedule;
+  }>({ days: [], slots: [], schedule: DEFAULT_SCHEDULE });
   useEffect(() => {
     fetch("/api/availability")
       .then(r => (r.ok ? r.json() : null))
-      .then(d => d && setTaken({ days: d.days ?? [], slots: d.slots ?? [] }))
+      .then(
+        d =>
+          d &&
+          setTaken({
+            days: d.days ?? [],
+            slots: d.slots ?? [],
+            schedule: d.schedule ?? DEFAULT_SCHEDULE,
+          })
+      )
       .catch(() => {});
   }, []);
+  const offered = form.date ? slotsFor(fromYmd(form.date), taken.schedule) : [];
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<
     "idle" | "sending" | "done" | "fallback"
@@ -424,6 +452,12 @@ export function BookingWizard() {
             </a>
           )}
           {done && (
+            <a href={me ? "/account" : "/login?next=/account"} className={btnSecondary}>
+              <UserRound className="size-4" />
+              {me ? "Track it in your account" : "Track it — sign in"}
+            </a>
+          )}
+          {done && (
             <a href={INSTAGRAM_DM} target="_blank" rel="noreferrer" className={btnSecondary}>
               <InstagramGlyph size={15} />
               Message me
@@ -520,7 +554,16 @@ export function BookingWizard() {
                 <Label htmlFor="date" required>
                   Date
                 </Label>
-                <Calendar value={form.date} onChange={v => set("date", v)} blocked={taken.days} />
+                <Calendar
+                  value={form.date}
+                  onChange={v => {
+                    set("date", v);
+                    if (form.time && !slotsFor(fromYmd(v), taken.schedule).includes(form.time))
+                      set("time", "");
+                  }}
+                  blocked={taken.days}
+                  schedule={taken.schedule}
+                />
                 <FieldError message={errors.date} />
               </div>
               <div>
@@ -528,7 +571,12 @@ export function BookingWizard() {
                   Start time{pkg ? ` · about ${pkg.hours} hr${pkg.hours > 1 ? "s" : ""}` : ""}
                 </Label>
                 <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
-                  {timeSlots.map(t => {
+                  {!form.date && (
+                    <p className="col-span-full text-[13.5px] text-ink-muted">
+                      Pick a date to see the start times.
+                    </p>
+                  )}
+                  {offered.map(t => {
                     const gone = taken.slots.some(x => x.date === form.date && x.time === t);
                     return (
                     <button

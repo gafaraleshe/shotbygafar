@@ -50,6 +50,12 @@ export function SiteHeader({
           </a>
         ))}
         <a
+          href="/account"
+          className="hidden rounded-full px-2.5 sm:inline-block py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-white/80 transition-colors hover:text-white"
+        >
+          Account
+        </a>
+        <a
           href="/booking"
           aria-current={active === "/booking" ? "page" : undefined}
           className="rounded-full border border-white/30 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-white transition-colors hover:bg-white/10"
@@ -68,6 +74,7 @@ export function SiteFooter({ width = "max-w-2xl" }: { width?: string }) {
     { label: "Booking", href: "/booking" },
     { label: "Contact", href: "/contact" },
     { label: "FAQ", href: "/faq" },
+    { label: "Account", href: "/account" },
     { label: "All Links →", href: "/links" },
   ];
   return (

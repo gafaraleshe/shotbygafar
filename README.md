@@ -28,9 +28,10 @@ with a light/dark theme tab.
 
 - **Packages, add-ons and prices** live in `lib/packages.ts` — the pricing
   page, home page, booking wizard and API all read from it.
-- **Start times, notice and how far ahead** live in `lib/availability.ts`.
-  Day-to-day blocking is done in the studio (`/studio/availability`); booked
-  slots disappear from the public calendar automatically.
+- **Weekly hours, notice and how far ahead** are set in the studio
+  (`/studio/availability`), along with days off. The list of possible start
+  times lives in `lib/availability.ts`. Requested and booked slots disappear
+  from the public calendar automatically.
 
 ## The backend — run the business from `/studio`
 
@@ -47,6 +48,15 @@ timeline per booking. The flow is automated end to end:
 | Client pays balance | Marked paid in full; thank-you + Instagram review ask |
 | Every morning (Vercel Cron) | Unpaid-invoice reminders (up to 3) and your daily digest |
 
+### Accounts
+
+Clients and you sign in at `/login` with **Google** or a **one-time email
+link** (no passwords). Clients land on `/account`: their upcoming and past
+shoots, invoices to pay, receipts and their details; the booking form fills
+itself in for them. Anyone signing in with an owner email (`STUDIO_EMAILS`,
+default `ENQUIRY_TO`) goes straight to the studio. The studio password still
+works as a backup.
+
 The studio also has manual bookings (for DMs/calls), extra invoices, mark-paid
 for cash/bank transfer, reschedule, notes, client profiles, a money view and
 CSV exports for your accountant.
@@ -56,7 +66,10 @@ CSV exports for your accountant.
 | Env var | Purpose |
 | --- | --- |
 | `DATABASE_URL` | Postgres connection string (Neon via the Vercel Marketplace, or Supabase). Tables create themselves. |
-| `STUDIO_PASSWORD` | Your password for `/studio` |
+| `STUDIO_PASSWORD` | Optional backup password for `/studio` |
+| `STUDIO_EMAILS` | Owner emails that open the studio when signing in (comma-separated; default `ENQUIRY_TO`) |
+| `GOOGLE_CLIENT_ID` | "Sign in with Google" — OAuth client from Google Cloud Console |
+| `GOOGLE_CLIENT_SECRET` | …and its secret. Authorised redirect URI: `https://www.shotbygafar.com/api/auth/google/callback` |
 | `RESEND_API_KEY` | Email delivery via [Resend](https://resend.com) |
 | `ENQUIRY_FROM` | Sender on your verified domain, e.g. `SHOTBYGAFAR <bookings@shotbygafar.com>` — needed to email clients |
 | `ENQUIRY_TO` | Where your notifications go (default `contact@shotbygafar.com`) |

@@ -19,7 +19,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
   ]);
   return (
     <>
-      <PageTitle title={c.name} sub={`${c.email} · client since ${c.created_at.toLocaleDateString("en-GB", { month: "short", year: "numeric" })} · ${pounds(Number(spent ?? 0))} paid`} />
+      <PageTitle title={c.name} sub={`${c.email} · client since ${c.created_at.toLocaleDateString("en-GB", { month: "short", year: "numeric" })} · ${pounds(Number(spent ?? 0))} paid · ${c.last_login_at ? `last signed in ${new Date(c.last_login_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : "no account sign-in yet"}`} />
       <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
         <Card title="Bookings">
           <div className="divide-y divide-ink/10">
