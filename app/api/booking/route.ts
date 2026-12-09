@@ -4,6 +4,7 @@ import {
   sendClientConfirmation,
   type FieldSpec,
 } from "@/lib/enquiries";
+import { fromYmd, isBookable, slotsFor } from "@/lib/availability";
 import { dbConfigured, unavailability } from "@/lib/db";
 import { submitBooking } from "@/lib/workflow";
 import {
@@ -66,8 +67,18 @@ export async function POST(request: Request) {
   // With a database, the booking is saved and the workflow takes over.
   if (dbConfigured()) {
     const taken = await unavailability();
+    const day = fromYmd(values.date);
     if (
-      taken.days.includes(values.date) ||
+      !isBookable(day, new Date(), taken.schedule) ||
+      !slotsFor(day, taken.schedule).includes(values.time) ||
+      taken.days.includes(values.date)
+    ) {
+      return Response.json(
+        { ok: false, errors: { time: "That time isn't available — please pick another date or time." } },
+        { status: 409 }
+      );
+    }
+    if (
       taken.slots.some(s => s.date === values.date && s.time === values.time)
     ) {
       return Response.json(

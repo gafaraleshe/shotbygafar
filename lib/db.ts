@@ -11,11 +11,15 @@
  *   payments       money in — Stripe (card, Apple Pay, Google Pay) or manual
  *   events         the timeline on each booking (emails sent, status changes)
  *   blocked_dates  days you're unavailable; hidden from the booking calendar
+ *   settings       your weekly hours, notice and booking window
+ *   sessions       who is signed in (you as owner, clients to their account)
+ *   login_links    one-time email sign-in links (stored hashed)
  *
  * Money is stored in pence.
  */
 import "server-only";
 import postgres from "postgres";
+import { DEFAULT_SCHEDULE, type Schedule, normalizeSchedule } from "@/lib/availability";
 
 export type BookingStatus =
   | "requested"
@@ -49,6 +53,8 @@ export type Client = {
   phone: string | null;
   instagram: string | null;
   notes: string | null;
+  google_sub?: string | null;
+  last_login_at?: Date | null;
   created_at: Date;
 };
 
@@ -213,6 +219,31 @@ create table if not exists blocked_dates (
   day date primary key,
   note text
 );
+alter table clients add column if not exists google_sub text;
+alter table clients add column if not exists last_login_at timestamptz;
+create table if not exists sessions (
+  token_hash text primary key,
+  email text not null,
+  role text not null,
+  client_id integer references clients(id),
+  expires_at timestamptz not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists sessions_expiry_idx on sessions(expires_at);
+create table if not exists login_links (
+  token_hash text primary key,
+  email text not null,
+  next_path text,
+  expires_at timestamptz not null,
+  used_at timestamptz,
+  created_at timestamptz not null default now()
+);
+create index if not exists login_links_email_idx on login_links(email, created_at);
+create table if not exists settings (
+  key text primary key,
+  value jsonb not null,
+  updated_at timestamptz not null default now()
+);
 `;
 
 /** The SQL client, with the schema guaranteed to exist. */
@@ -312,18 +343,40 @@ export async function paidFor(bookingId: number): Promise<number> {
   return Number(total ?? 0);
 }
 
-/** Dates and slots the public booking calendar should hide. */
+/** Your weekly hours, notice and booking window (defaults until saved). */
+export async function getSchedule(): Promise<Schedule> {
+  if (!dbConfigured()) return DEFAULT_SCHEDULE;
+  const sql = await db();
+  const [row] = await sql<{ value: unknown }[]>`
+    select value from settings where key = 'schedule'`;
+  return normalizeSchedule(row?.value);
+}
+
+export async function saveSchedule(schedule: Schedule): Promise<void> {
+  const sql = await db();
+  const clean = normalizeSchedule(schedule);
+  await sql`
+    insert into settings (key, value) values ('schedule', ${sql.json(clean)})
+    on conflict (key) do update set value = excluded.value, updated_at = now()`;
+}
+
+/** Dates and slots the public booking calendar should hide, plus your hours. */
 export async function unavailability(): Promise<{
   days: string[];
   slots: { date: string; time: string }[];
+  schedule: Schedule;
 }> {
-  if (!dbConfigured()) return { days: [], slots: [] };
+  if (!dbConfigured()) return { days: [], slots: [], schedule: DEFAULT_SCHEDULE };
   const sql = await db();
   const days = await sql<{ day: string }[]>`
     select day from blocked_dates where day >= current_date`;
   const slots = await sql<{ date: string; time: string }[]>`
     select shoot_date as date, start_time as time from bookings
     where shoot_date >= current_date
-      and status in ('awaiting_deposit', 'confirmed')`;
-  return { days: days.map(d => d.day), slots: [...slots] };
+      and status in ('requested', 'awaiting_deposit', 'confirmed')`;
+  return {
+    days: days.map(d => d.day),
+    slots: [...slots],
+    schedule: await getSchedule(),
+  };
 }

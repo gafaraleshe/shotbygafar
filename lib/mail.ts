@@ -99,6 +99,11 @@ export function mailOwner(mail: Omit<Mail, "to">) {
   return send({ ...mail, to: OWNER_EMAIL });
 }
 
+/** Email one of your own addresses (e.g. a studio sign-in link). */
+export function mailOwnerTo(to: string, mail: Omit<Mail, "to">) {
+  return send({ ...mail, to });
+}
+
 /** Email a client. Needs ENQUIRY_FROM on a verified domain. */
 export function mailClient(mail: Mail) {
   if (!clientMailConfigured()) return Promise.resolve(false);

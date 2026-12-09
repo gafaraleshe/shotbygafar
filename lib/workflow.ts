@@ -128,9 +128,10 @@ export async function submitBooking(input: {
           ...shootLines(booking),
           `• Estimate  ${estimate}`,
           `Once I confirm, you'll get a link to pay a ${Math.round(DEPOSIT_RATE * 100)}% deposit (card, Apple Pay or Google Pay) — that locks the date in.`,
+          `You can follow your booking, invoices and payments any time in your account — sign in with Google or this email address, no password needed.`,
           `Questions? Just reply to this email or DM me on Instagram.`,
         ],
-        button: { label: "DM on Instagram", href: INSTAGRAM_DM },
+        button: { label: "View your booking", href: `${SITE_URL}/account` },
       }),
     ]).then(([owner, cli]) =>
       logEvent(
@@ -274,6 +275,7 @@ async function sendConfirmation(b: Booking & { client: Client }) {
         ...shootLines(b),
         ...(left != null && left > 0 ? [`• Balance   ${pounds(left)}, due after the shoot`] : []),
         `I'll check in the day before. In the meantime, send over any references, outfits or ideas — and follow along on Instagram @shot.by.gafar.`,
+        `Your booking and receipts are always in your account: ${SITE_URL}/account`,
       ],
       button: { label: "Add to calendar", href: gcalLink(b) },
     }),
