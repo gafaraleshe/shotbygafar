@@ -26,8 +26,8 @@ with a light/dark theme tab.
 
 ## Booking & contact forms
 
-`/booking` and `/contact` post to the `/api/booking` and `/api/contact`
-routes. Delivery is **best-effort and self-contained**:
+`/booking` and `/contact` post to `/api/booking` and `/api/contact`
+(`worker/`). Delivery is **best-effort and self-contained**:
 
 - **With email configured** — set `RESEND_API_KEY` (and optionally
   `ENQUIRY_TO` / `ENQUIRY_FROM`) and enquiries are emailed via
@@ -88,7 +88,7 @@ brand. Each set is one Instagram post:
 | Styling    | Tailwind CSS v4           |
 | Animation  | Framer Motion             |
 | Icons      | lucide-react + inline SVG |
-| Deployment | Vercel                    |
+| Deployment | Cloudflare Workers        |
 
 ## Getting Started
 
@@ -99,21 +99,18 @@ npm run dev
 
 Then open [http://localhost:3000](http://localhost:3000).
 
-## Deploy to Vercel
+## Deployment
 
-This repo ships a `vercel.json` (framework `nextjs`). To deploy:
+The site is static: `next build` writes it to `out/`, and a small Cloudflare
+Worker (`worker/index.ts`) serves it with the `/api/*` endpoints.
+Cloudflare builds and deploys every push to the default branch (Workers &
+Pages → `shotbygafar` → Settings → Build).
 
-1. Push this branch to GitHub.
-2. In [Vercel](https://vercel.com/new), import `gafaraleshe/shotbygafar`.
-3. Framework preset auto-detects **Next.js** — no extra config needed.
-4. Deploy, then point the `shotbygafar.com` domain at the project.
+- `npm run dev`: develop
+- `npm run preview`: build and run the Worker locally
+- `npm run deploy`: build and deploy from your computer (`npx wrangler login` first)
 
-Or from the CLI:
-
-```bash
-npx vercel        # preview
-npx vercel --prod # production
-```
+Set the variables above as Worker secrets: `npx wrangler secret put RESEND_API_KEY`.
 
 ## Contact
 

@@ -11,8 +11,6 @@
  */
 import { listHermiteBookings, hermiteBookingStats, hermiteConfigured } from "@/lib/hermite";
 
-export const dynamic = "force-dynamic";
-
 function authorized(request: Request): boolean {
   const expected = process.env.STUDIO_TOKEN;
   if (!expected) return false; // CRM disabled until a token is set

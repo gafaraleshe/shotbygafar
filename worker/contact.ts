@@ -4,9 +4,6 @@ import {
   type FieldSpec,
 } from "@/lib/enquiries";
 
-// Contact messages are personal data — never cache the response.
-export const dynamic = "force-dynamic";
-
 const FIELDS: FieldSpec[] = [
   { name: "name", label: "Name", required: true, maxLength: 120 },
   { name: "email", label: "Email", required: true, email: true, maxLength: 160 },
